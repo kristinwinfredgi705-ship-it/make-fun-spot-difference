@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Lanterns — Spot the Difference</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage">
+  <header id="masthead">
+    <div id="brand">
+      <span id="brand-lantern" aria-hidden="true"></span>
+      <div>
+        <h1>Twin Lanterns</h1>
+        <p>Spot the difference · six hand-drawn scenes</p>
+      </div>
+    </div>
+    <div id="hud">
+      <span id="hud-level" class="hud-chip">Scene 1</span>
+      <span id="hud-found" class="hud-chip hud-found">0 / 5 found</span>
+      <span id="hud-left" class="hud-chip hud-left">5 to find</span>
+      <span id="hud-dots" aria-hidden="true"></span>
+      <span id="hud-combo" class="hud-chip hud-combo">Combo —</span>
+      <span id="hud-score" class="hud-chip">Score 0</span>
+      <span id="hud-time" class="hud-chip hud-time">2:00</span>
+    </div>
+  </header>
+
+  <div id="time-bar"><div id="time-bar-fill"></div></div>
+
+  <section id="panels">
+    <figure class="panel-wrap">
+      <canvas id="panel-left" width="560" height="420"></canvas>
+      <figcaption>Original</figcaption>
+    </figure>
+    <div id="versus" aria-hidden="true">vs</div>
+    <figure class="panel-wrap">
+      <canvas id="panel-right" width="560" height="420"></canvas>
+      <figcaption>Twin</figcaption>
+    </figure>
+
+    <div id="banner" aria-live="polite">
+      <h2 id="banner-title"></h2>
+      <p id="banner-sub"></p>
+    </div>
+    <div id="toast" aria-live="polite"></div>
+
+    <div id="title-card" class="overlay">
+      <div class="card">
+        <h2>Two pictures. One is lying.</h2>
+        <p>Each scene is painted twice — but the twin hides a few quiet changes:
+           a colour swapped, a flag gone, a cat turned around. Click either
+           picture where they disagree. Finds ring both panels, numbered as
+           you go; quick finds build a combo, a miss costs a few seconds,
+           and three hints per scene will pulse around a hiding place.</p>
+        <p class="keys">Mouse to mark · <kbd>H</kbd> hint · <kbd>P</kbd> pause · <kbd>R</kbd> restart ·
+           arrows + <kbd>Enter</kbd> for the keyboard lens · <kbd>1</kbd>–<kbd>6</kbd> scenes</p>
+        <button id="btn-start" class="primary">Start at Harbor Dawn</button>
+      </div>
+    </div>
+
+    <div id="overlay" class="overlay">
+      <div class="card">
+        <div id="overlay-stars" aria-hidden="true"></div>
+        <h2 id="overlay-title"></h2>
+        <p id="overlay-body"></p>
+        <button id="overlay-primary" class="primary"></button>
+        <div class="card-row">
+          <button id="overlay-shuffle">Shuffle this scene</button>
+          <button id="overlay-title-btn">All scenes</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="controls">
+    <button id="btn-hint">Hint (3)</button>
+    <button id="btn-pause">Pause (P)</button>
+    <button id="btn-restart">Restart scene</button>
+    <button id="btn-shuffle">Shuffle differences</button>
+    <button id="btn-sound">Sound on</button>
+    <span id="controls-note">Click either picture where the twins disagree.</span>
+  </footer>
+
+  <nav id="level-buttons" aria-label="Scenes"></nav>
+</main>
+<script type="module" src="src/game.js"></script>
+</body>
+</html>
